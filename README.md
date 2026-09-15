@@ -1,6 +1,6 @@
 # Lab 5: The Postfix Calculator
 
-Public template: https://github.com/chriswill91/cs311-lab05-postfix-calculator
+Public template: https://github.com/cwillpinto/cs311-lab05-postfix-calculator
 
 Due **Monday, September 21, 2026 at 11:59 PM**.
 
