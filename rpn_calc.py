@@ -1,89 +1,85 @@
-"""
-Lab 5: The Postfix Calculator -- starter + verification (single file).
-
-Complete Stack, evaluate_postfix, and is_balanced below. See
-Lab_05_The_Postfix_Calculator.md, Part B, for the full requirements.
-Do not modify main() or anything below the "VERIFICATION SUITE" line.
-
-Run: python rpn_calc.py
-"""
+# Lab 5: The Postfix Calculator
+#
+# Finish the Stack class, evaluate_postfix and is_balanced below.
+# The full instructions are in Lab_05_The_Postfix_Calculator.md (Part B).
+#
+# Run it with:  python rpn_calc.py
+# Don't change main() or anything under the TESTS line at the bottom.
 
 import base64
 import hashlib
 import sys
-from typing import Generic, List, TypeVar
-
-T = TypeVar("T")
 
 ASSIGNMENT_ID = "LAB05"
 
 
-class Stack(Generic[T]):
-    """A LIFO stack. Callers may only use push/pop/peek/is_empty."""
+class Stack:
+    # Only use push, pop, peek and is_empty from outside the class.
 
-    def __init__(self) -> None:
-        # TODO: internal storage (a Python list is fine as the backing store).
+    def __init__(self):
+        # TODO: create the list that will hold the items
         raise NotImplementedError
 
-    def push(self, item: T) -> None:
+    def push(self, item):
         # TODO
         raise NotImplementedError
 
-    def pop(self) -> T:
-        """Remove and return the top item. Raise IndexError if empty."""
+    def pop(self):
+        # TODO: remove and return the top item
+        # raise an IndexError if the stack is empty
+        raise NotImplementedError
+
+    def peek(self):
+        # TODO: return the top item without removing it
+        # raise an IndexError if the stack is empty
+        raise NotImplementedError
+
+    def is_empty(self):
         # TODO
         raise NotImplementedError
 
-    def peek(self) -> T:
-        """Return (without removing) the top item. Raise IndexError if empty."""
-        # TODO
-        raise NotImplementedError
 
-    def is_empty(self) -> bool:
-        # TODO
-        raise NotImplementedError
+def evaluate_postfix(expression):
+    # Evaluates a postfix (RPN) expression with spaces between the tokens.
+    # Example: "6 2 3 + - 4 *"  ->  4.0
+    # Operators: + - * /
+    # Raise a ValueError if the expression is malformed: too many operators,
+    # numbers left over at the end, division by zero...
 
-
-def evaluate_postfix(expression: str) -> float:
-    """
-    Evaluate a space-separated postfix (RPN) expression, e.g. "6 2 3 + - 4 *".
-    Supports + - * /. Raise ValueError (with a descriptive message) on
-    malformed input -- too many operators, division by zero, etc.
-    """
     # TODO
     raise NotImplementedError
 
 
-def is_balanced(expression: str) -> bool:
-    """
-    Return True if all of (), [], {} in `expression` are correctly
-    matched and nested. Must reuse the Stack class above. Handles
-    mismatched-type closes, unmatched opens, and unmatched closes by
-    returning False -- never raise.
-    """
+def is_balanced(expression):
+    # Returns True if every (, [ and { is closed by the matching bracket,
+    # in the right order.
+    # Examples: "({[]})" -> True, "([)]" -> False, "(((" -> False
+    # Use your Stack class. This one should return False, never crash.
+
     # TODO
     raise NotImplementedError
 
 
-# ============================== VERIFICATION SUITE ==============================
-# Do not edit below this line.
+# ---------------------------------------------------------------
+# TESTS - don't change anything below this line
+# ---------------------------------------------------------------
 
-def get_student_id() -> str:
-    """Prompt for the student's USI username; baked into the Success Token
-    so a copied/shared token decodes to someone else's name, not yours."""
+
+def get_student_id():
+    # Your username goes into the token, so a copied token shows someone else's name
     student_id = input("Enter your USI username (e.g. cwill): ").strip()
     while not student_id:
         student_id = input("Username cannot be blank. Enter your USI username: ").strip()
     return student_id
 
 
-def generate_token(assignment_id: str, student_id: str) -> str:
+def generate_token(assignment_id, student_id):
     digest = hashlib.sha256(f"CS311-{assignment_id}-{student_id}-VERIFIED".encode()).hexdigest()[:16]
     raw = f"CS311|{assignment_id}|{student_id}|PASS|{digest}"
     return base64.b64encode(raw.encode()).decode()
 
 
-def print_success_banner(assignment_id: str) -> None:
+def print_success_banner(assignment_id):
     student_id = get_student_id()
     token = generate_token(assignment_id, student_id)
     print("\n" + "=" * 60)
@@ -94,18 +90,18 @@ def print_success_banner(assignment_id: str) -> None:
     print("=" * 60 + "\n")
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def main() -> int:
-    failures: list = []
+def main():
+    failures = []
 
     print("Testing Stack...\n")
-    s: Stack = Stack()
+    s = Stack()
     check("new stack is empty", s.is_empty(), failures)
     s.push(1)
     s.push(2)
@@ -121,13 +117,13 @@ def main() -> int:
 
     print("\nTesting evaluate_postfix...\n")
     postfix_cases = [
-        ("6 2 3 + - 4 *", 4.0),    # from Part A, Question 1: (6 - (2+3)) * 4 = 1 * 4 = 4
+        ("6 2 3 + - 4 *", 4.0),    # Part A, Question 1: (6 - (2+3)) * 4 = 4
         ("2 3 +", 5.0),
         ("5 1 2 + 4 * + 3 -", 14.0),
         ("10 2 /", 5.0),
         ("4 2 -", 2.0),
-        ("2 3 -", -1.0),           # non-commutative: order matters
-        ("10 2 3 - /", -10.0),     # 2 3 - = -1, then 10 / -1 = -10.0
+        ("2 3 -", -1.0),           # order matters here!
+        ("10 2 3 - /", -10.0),     # 2 3 - is -1, then 10 / -1
     ]
 
     for expr, expected in postfix_cases:

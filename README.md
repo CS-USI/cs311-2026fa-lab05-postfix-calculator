@@ -1,18 +1,26 @@
 # Lab 5: The Postfix Calculator
 
-Public template: https://github.com/CS-USI/cs311-2026fa-lab05-postfix-calculator
+**Due:** Monday, September 21, 2026 at 11:59 PM
 
-Due **Monday, September 21, 2026 at 11:59 PM**.
+This week we put the stack to work on two classic problems: evaluating postfix
+expressions (the way old HP calculators did it) and checking whether brackets
+are balanced.
 
-Complete the custom `Stack`, postfix evaluator, and delimiter matcher in
-`rpn_calc.py`.
+## What to do
 
-Run:
+1. Click **Use this template**, create your copy and clone it.
+2. Finish `Stack`, `evaluate_postfix` and `is_balanced` in `rpn_calc.py`.
+3. Run it:
 
-```powershell
-python rpn_calc.py
-```
+   ```
+   python rpn_calc.py
+   ```
 
-The script checks the stack invariant, postfix operand order, malformed input,
-division by zero, and balanced delimiters. Submit the completed file, the theory
-work, and the printed Success Token.
+4. When every check passes, it prints a Success Token. Submit the completed
+   file, your Part A work and the token on Blackboard.
+
+## Tips
+
+- Order matters when you pop two numbers. `2 3 -` is -1, not 1.
+- An empty string counts as balanced.
+- Test as you go: get `Stack` passing before you start on the other two.
